@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>3DGS-HPC: Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification</title>
+  <meta name="description" content="3DGS-HPC mitigates transient distractors in 3D Gaussian Splatting through hybrid patch-wise classification with complementary photometric and perceptual cues.">
+  <meta name="keywords" content="3D Gaussian Splatting, distractor-free reconstruction, novel view synthesis, patch-wise classification, ICML 2026">
+  <link rel="canonical" href="https://cnhaox.github.io/3DGS-HPC/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3DGS-HPC">
+  <meta property="og:title" content="3DGS-HPC: Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification">
+  <meta property="og:description" content="Hybrid patch-wise classification for robustly separating transient distractors from static scene content.">
+  <meta property="og:url" content="https://cnhaox.github.io/3DGS-HPC/">
+  <meta property="og:image" content="https://cnhaox.github.io/3DGS-HPC/static/images/social/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="3DGS-HPC static-map and novel-view synthesis comparisons">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3DGS-HPC: Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification">
+  <meta name="twitter:description" content="Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification.">
+  <meta name="twitter:image" content="https://cnhaox.github.io/3DGS-HPC/static/images/social/og-image.png">
+  <meta name="twitter:image:alt" content="3DGS-HPC static-map and rendered-reconstruction comparisons">
+
+  <meta name="citation_title" content="3DGS-HPC: Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification">
+  <meta name="citation_author" content="Jiahao Chen">
+  <meta name="citation_author" content="Yipeng Qin">
+  <meta name="citation_author" content="Ganlong Zhao">
+  <meta name="citation_author" content="Xin Li">
+  <meta name="citation_author" content="Wenping Wang">
+  <meta name="citation_author" content="Guanbin Li">
+  <meta name="citation_publication_date" content="2026-03-08">
+  <meta name="citation_arxiv_id" content="2603.07587">
+  <meta name="citation_pdf_url" content="https://cnhaox.github.io/3DGS-HPC/static/paper/3dgs-hpc.pdf">
+
+  <link rel="icon" href="./static/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./static/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script defer src="./static/js/index.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "3DGS-HPC: Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification",
+    "datePublished": "2026-03-08",
+    "identifier": "arXiv:2603.07587",
+    "author": [
+      {"@type": "Person", "name": "Jiahao Chen", "url": "https://cnhaox.github.io/"},
+      {"@type": "Person", "name": "Yipeng Qin", "url": "https://yipengqin.github.io/"},
+      {"@type": "Person", "name": "Ganlong Zhao", "url": "https://scholar.google.com/citations?user=4l2zOz4AAAAJ"},
+      {"@type": "Person", "name": "Xin Li", "url": "https://people.tamu.edu/~xinli/"},
+      {"@type": "Person", "name": "Wenping Wang", "url": "https://engineering.tamu.edu/cse/profiles/Wang-Wenping.html"},
+      {"@type": "Person", "name": "Guanbin Li", "url": "https://guanbinli.com/"}
+    ],
+    "url": "https://cnhaox.github.io/3DGS-HPC/",
+    "image": "https://cnhaox.github.io/3DGS-HPC/static/images/social/og-image.png",
+    "sameAs": [
+      "https://arxiv.org/abs/2603.07587",
+      "https://openreview.net/forum?id=IaOEffUyBn"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="hero publication-header">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">3DGS-HPC</h1>
+            <p class="title is-2 publication-title">Distractor-free 3D Gaussian Splatting with Hybrid Patch-wise Classification</p>
+
+            <div class="is-size-5 publication-authors" aria-label="Authors">
+              <span class="author-block"><a href="https://cnhaox.github.io/">Jiahao Chen</a><sup>1,2</sup></span>
+              <span class="author-block"><a href="https://yipengqin.github.io/">Yipeng Qin</a><sup>3</sup></span>
+              <span class="author-block"><a href="https://scholar.google.com/citations?user=4l2zOz4AAAAJ">Ganlong Zhao</a><sup>4</sup></span>
+              <span class="author-block"><a href="https://people.tamu.edu/~xinli/">Xin Li</a><sup>2</sup></span>
+              <span class="author-block"><a href="https://engineering.tamu.edu/cse/profiles/Wang-Wenping.html">Wenping Wang</a><sup>2</sup></span>
+              <span class="author-block"><a href="https://guanbinli.com/">Guanbin Li</a><sup>1,5,†</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-affiliations" aria-label="Affiliations">
+              <span class="author-block"><sup>1</sup>Sun Yat-sen University</span>
+              <span class="author-block"><sup>2</sup>Texas A&amp;M University</span>
+              <span class="author-block"><sup>3</sup>Cardiff University</span>
+              <span class="author-block"><sup>4</sup>Centre for Perceptual and Interactive Intelligence</span>
+              <span class="author-block"><sup>5</sup>Shenzhen Loop Area Institute</span>
+            </div>
+            <div class="is-size-6 publication-affiliations"><span class="author-block"><sup>†</sup> Corresponding author</span></div>
+            <div class="is-size-4 publication-venue"><strong>ICML 2026</strong></div>
+
+            <nav class="publication-links" aria-label="Project resources">
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2603.07587">
+                  <span class="icon">
+                    <svg class="resource-icon resource-icon--paper" viewBox="0 0 384 512" aria-hidden="true"><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2603.07587">
+                  <span class="icon">
+                    <svg class="resource-icon resource-icon--arxiv" viewBox="0 0 448 512" aria-hidden="true">
+                      <g transform="matrix(1.5499998 0 0 -1.5499998 -123.19936 553.59966)"><path d="m119.65 351.996c-5.84961.13477-11.1943-3.29883-13.502-8.67578-2.19629-5.27051-.61914-8.9668 4.19727-15.8652 7.05469-10.3799 78.8242-96.5625 78.8242-96.5625l-15.8828-14.8633c-13.3809-13.3779-13.9561-31.333-1.50977-43.7754l18.4922-17.6133-51.5977-63.377c-4.00586-4.26758-6.48535-11.7559-4.24805-17.1309 2.27832-5.53613 7.69727-9.12891 13.6836-9.07031 3.83398.0957 7.43262 1.87402 9.83789 4.86133l61.3691 57.0566 94.5762-90.0703c3.19434-3.08398 7.44336-4.83984 11.8828-4.91016 1.60449.0039 3.19824.245117 4.73242.714844 5.7793 1.80566 10.249 6.41797 11.8711 12.252 1.2998 5.47363-.27637 11.2334-4.18164 15.2832l-83.0859 100.012 14.8789 13.834c11.0957 10.0029 11.1543 27.3906.12695 37.4688l-16.2949 15.6309 56.2559 66.4434.0742.0859.0664.0899c5.02734 6.53125 7.43164 11.5615 4.83984 17.9395-3.13379 5.96875-8.69727 10.29-15.2559 11.8516-.67676.0908-1.35938.13574-2.04297.13671l-.004-.0117c-4.42871-.27051-8.61035-2.13086-11.7754-5.24023l-.13086-.10743-.12304-.11132-65.207-59.127-89.8965 86.2402s-5.33398 6.47754-10.9707 6.61133zm178.104-33.041c.47852-.002.95703-.0332 1.43164-.0957 4.84277-1.33301 8.95605-4.54004 11.4316-8.91016 1.44922-3.5625 1.00293-6.45703-4.19727-13.2148l-56.0586-66.2188-26.375 25.3027 64.9551 58.9062c2.33887 2.41504 5.46484 3.91113 8.8125 4.2168v.0137zM192.436 227.402 334.446 57.244c2.78711-3.48926 4.5293-6.97949 3.3418-10.9121-1.16113-4.30273-4.43457-7.71777-8.68555-9.05664-1.08105-.333984-2.20508-.503906-3.33594-.505859-3.20801.07617-6.26953 1.35645-8.57617 3.58789L175.157 175.642c-11.1719 11.1719-9.48242 26.0195 1.39258 36.8945z"/></g>
+                    </svg>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" href="https://github.com/cnhaox/3DGS-HPC">
+                  <span class="icon">
+                    <svg class="resource-icon resource-icon--github" viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" href="https://drive.google.com/drive/folders/1TYy6Th2eqYgEVOHx0IKELHFoMKyvmjUi?usp=drive_link">
+                  <span class="icon">
+                    <svg class="resource-icon resource-icon--download" viewBox="0 0 512 512" aria-hidden="true"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.3c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+                  </span>
+                  <span>Models</span>
+                </a>
+              </span>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="abstract" class="section" aria-labelledby="abstract-title">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 id="abstract-title" class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>3D Gaussian Splatting (3DGS) has demonstrated remarkable performance in novel view synthesis and 3D scene reconstruction, but its quality often degrades in real-world environments due to transient distractors, such as moving objects and varying shadows. Existing methods commonly introduce semantic priors from pre-trained vision models either to group pixels into coherent regions or to define perceptual error metrics. However, semantic grouping is often misaligned with the binary static/transient distinction, while perceptual features can be fragile under appearance perturbations introduced during 3DGS optimization. We propose 3DGS-HPC, a framework that addresses these issues by combining two complementary principles: a patch-wise classification strategy that leverages local spatial consistency for robust region-level decisions, and a hybrid classification metric that adaptively integrates photometric and perceptual cues for more reliable separation. Extensive experiments demonstrate the superiority and robustness of our method in mitigating distractors to improve 3DGS-based novel view synthesis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section" aria-labelledby="method-title">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-full-width">
+            <h2 id="method-title" class="title is-3 has-text-centered">Hybrid Patch-wise Classification</h2>
+            <figure class="pipeline-figure">
+              <img src="./static/images/method/pipeline.svg" width="1446" height="439" loading="lazy" decoding="async" alt="3DGS-HPC pipeline: 3DGS rendering, hybrid error metrics, patch-wise classification, and static-map intersection">
+            </figure>
+            <div class="content has-text-justified method-description">
+              <p><strong>Patch-wise classification.</strong> Instead of relying on semantic regions that may not align with the binary static/transient distinction, HPC divides each error map into non-overlapping 16×16 patches and classifies their mean errors. This simple formulation uses local spatial consistency to produce robust region-level decisions while preserving the efficiency of 3DGS optimization.</p>
+              <p><strong>Hybrid classification metric.</strong> HPC fits a two-component one-dimensional Gaussian mixture model to the global patch-wise L1 errors and uses the lower-mean component to estimate the scene-wide static proportion. This proportion calibrates percentile classification of multi-layer DINOv2 perceptual errors. Intersecting the photometric and perceptual classifications produces the final static map, which masks transient regions in the 3DGS reconstruction loss.</p>
+            </div>
+
+            <div class="method-example">
+              <p class="content has-text-justified"><strong>Static-map example.</strong> Compared with prior 3DGS-based approaches, HPC more accurately excludes the pedestrian and transient shadow while retaining the static scene.</p>
+              <div class="static-map-grid">
+                <figure class="static-map-item"><img src="./static/images/teaser/mask-input.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Mountain training image containing a pedestrian and transient shadow"><figcaption>Input</figcaption></figure>
+                <figure class="static-map-item"><img src="./static/images/teaser/mask-wildgaussians.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Static map predicted by WildGaussians for the Mountain scene"><figcaption>WildGaussians</figcaption></figure>
+                <figure class="static-map-item"><img src="./static/images/teaser/mask-sls-mlp.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Static map predicted by SLS-mlp for the Mountain scene"><figcaption>SLS-mlp</figcaption></figure>
+                <figure class="static-map-item"><img src="./static/images/teaser/mask-hpc.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Static map predicted by 3DGS-HPC for the Mountain scene"><figcaption><strong>HPC (Ours)</strong></figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section" aria-labelledby="results-title">
+      <div class="container is-max-widescreen">
+        <h2 id="results-title" class="title is-3 has-text-centered">Rendering Results</h2>
+        <p class="content has-text-centered results-intro">Select a scene to compare distractor-free novel-view renderings. Each method is shown with the full image and two native-resolution crops.</p>
+
+        <div class="tabs-widget" data-tabs>
+          <div class="scene-tabs" data-tab-list aria-label="Qualitative comparison scenes">
+            <button type="button" data-tab-target="result-statue">Statue</button>
+            <button type="button" data-tab-target="result-yoda">Yoda</button>
+            <button type="button" data-tab-target="result-fountain">Fountain</button>
+            <button type="button" data-tab-target="result-patio-high">Patio-High</button>
+          </div>
+
+          <div class="tab-panels">
+            <section id="result-statue" class="tab-panel" data-panel="result-statue" aria-label="Statue comparison">
+              <h3 class="title is-4 has-text-centered">RobustNeRF · Statue</h3>
+              <div class="result-scroller" role="region" tabindex="0" aria-label="Scrollable Statue method comparison">
+                <div class="result-gallery">
+                  <article class="result-card"><h4>Ground Truth</h4><img class="result-full" src="./static/images/results/robustnerf/statue/ground-truth-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Ground-truth Statue evaluation view"><div class="crop-row"><img src="./static/images/results/robustnerf/statue/ground-truth-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Ground-truth Statue crop showing static detail"><img src="./static/images/results/robustnerf/statue/ground-truth-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second ground-truth Statue crop"></div></article>
+                  <article class="result-card"><h4>NeRF-HuGS</h4><img class="result-full" src="./static/images/results/robustnerf/statue/nerf-hugs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="NeRF-HuGS rendering of Statue"><div class="crop-row"><img src="./static/images/results/robustnerf/statue/nerf-hugs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="NeRF-HuGS Statue crop"><img src="./static/images/results/robustnerf/statue/nerf-hugs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second NeRF-HuGS Statue crop"></div></article>
+                  <article class="result-card"><h4>3DGS</h4><img class="result-full" src="./static/images/results/robustnerf/statue/3dgs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Native 3DGS rendering of Statue"><div class="crop-row"><img src="./static/images/results/robustnerf/statue/3dgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS Statue crop"><img src="./static/images/results/robustnerf/statue/3dgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS Statue crop"></div></article>
+                  <article class="result-card"><h4>WildGaussians</h4><img class="result-full" src="./static/images/results/robustnerf/statue/wildgaussians-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="WildGaussians rendering of Statue"><div class="crop-row"><img src="./static/images/results/robustnerf/statue/wildgaussians-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="WildGaussians Statue crop"><img src="./static/images/results/robustnerf/statue/wildgaussians-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second WildGaussians Statue crop"></div></article>
+                  <article class="result-card"><h4>SLS-mlp</h4><img class="result-full" src="./static/images/results/robustnerf/statue/sls-mlp-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="SLS-mlp rendering of Statue"><div class="crop-row"><img src="./static/images/results/robustnerf/statue/sls-mlp-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="SLS-mlp Statue crop"><img src="./static/images/results/robustnerf/statue/sls-mlp-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second SLS-mlp Statue crop"></div></article>
+                  <article class="result-card"><h4>HybridGS</h4><img class="result-full" src="./static/images/results/robustnerf/statue/hybridgs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="HybridGS rendering of Statue"><div class="crop-row"><img src="./static/images/results/robustnerf/statue/hybridgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="HybridGS Statue crop"><img src="./static/images/results/robustnerf/statue/hybridgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second HybridGS Statue crop"></div></article>
+                  <article class="result-card result-card--ours"><h4>HPC (Ours)</h4><img class="result-full" src="./static/images/results/robustnerf/statue/hpc-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="3DGS-HPC rendering of Statue"><div class="crop-row"><img src="./static/images/results/robustnerf/statue/hpc-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS-HPC Statue crop preserving static detail"><img src="./static/images/results/robustnerf/statue/hpc-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS-HPC Statue crop"></div></article>
+                </div>
+              </div>
+            </section>
+
+            <section id="result-yoda" class="tab-panel" data-panel="result-yoda" aria-label="Yoda comparison">
+              <h3 class="title is-4 has-text-centered">RobustNeRF · Yoda</h3>
+              <div class="result-scroller" role="region" tabindex="0" aria-label="Scrollable Yoda method comparison">
+                <div class="result-gallery">
+                  <article class="result-card"><h4>Ground Truth</h4><img class="result-full" src="./static/images/results/robustnerf/yoda/ground-truth-full.jpg" width="320" height="240" loading="lazy" decoding="async" alt="Ground-truth Yoda evaluation view"><div class="crop-row"><img src="./static/images/results/robustnerf/yoda/ground-truth-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Ground-truth Yoda crop"><img src="./static/images/results/robustnerf/yoda/ground-truth-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second ground-truth Yoda crop"></div></article>
+                  <article class="result-card"><h4>NeRF-HuGS</h4><img class="result-full" src="./static/images/results/robustnerf/yoda/nerf-hugs-full.jpg" width="320" height="240" loading="lazy" decoding="async" alt="NeRF-HuGS rendering of Yoda"><div class="crop-row"><img src="./static/images/results/robustnerf/yoda/nerf-hugs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="NeRF-HuGS Yoda crop"><img src="./static/images/results/robustnerf/yoda/nerf-hugs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second NeRF-HuGS Yoda crop"></div></article>
+                  <article class="result-card"><h4>3DGS</h4><img class="result-full" src="./static/images/results/robustnerf/yoda/3dgs-full.jpg" width="320" height="240" loading="lazy" decoding="async" alt="Native 3DGS rendering of Yoda"><div class="crop-row"><img src="./static/images/results/robustnerf/yoda/3dgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS Yoda crop"><img src="./static/images/results/robustnerf/yoda/3dgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS Yoda crop"></div></article>
+                  <article class="result-card"><h4>WildGaussians</h4><img class="result-full" src="./static/images/results/robustnerf/yoda/wildgaussians-full.jpg" width="320" height="240" loading="lazy" decoding="async" alt="WildGaussians rendering of Yoda"><div class="crop-row"><img src="./static/images/results/robustnerf/yoda/wildgaussians-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="WildGaussians Yoda crop"><img src="./static/images/results/robustnerf/yoda/wildgaussians-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second WildGaussians Yoda crop"></div></article>
+                  <article class="result-card"><h4>SLS-mlp</h4><img class="result-full" src="./static/images/results/robustnerf/yoda/sls-mlp-full.jpg" width="320" height="240" loading="lazy" decoding="async" alt="SLS-mlp rendering of Yoda"><div class="crop-row"><img src="./static/images/results/robustnerf/yoda/sls-mlp-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="SLS-mlp Yoda crop"><img src="./static/images/results/robustnerf/yoda/sls-mlp-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second SLS-mlp Yoda crop"></div></article>
+                  <article class="result-card"><h4>HybridGS</h4><img class="result-full" src="./static/images/results/robustnerf/yoda/hybridgs-full.jpg" width="320" height="240" loading="lazy" decoding="async" alt="HybridGS rendering of Yoda"><div class="crop-row"><img src="./static/images/results/robustnerf/yoda/hybridgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="HybridGS Yoda crop"><img src="./static/images/results/robustnerf/yoda/hybridgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second HybridGS Yoda crop"></div></article>
+                  <article class="result-card result-card--ours"><h4>HPC (Ours)</h4><img class="result-full" src="./static/images/results/robustnerf/yoda/hpc-full.jpg" width="320" height="240" loading="lazy" decoding="async" alt="3DGS-HPC rendering of Yoda"><div class="crop-row"><img src="./static/images/results/robustnerf/yoda/hpc-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS-HPC Yoda crop"><img src="./static/images/results/robustnerf/yoda/hpc-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS-HPC Yoda crop"></div></article>
+                </div>
+              </div>
+            </section>
+
+            <section id="result-fountain" class="tab-panel" data-panel="result-fountain" aria-label="Fountain comparison">
+              <h3 class="title is-4 has-text-centered">On-the-go · Fountain</h3>
+              <div class="result-scroller" role="region" tabindex="0" aria-label="Scrollable Fountain method comparison">
+                <div class="result-gallery">
+                  <article class="result-card"><h4>Ground Truth</h4><img class="result-full" src="./static/images/results/onthego/fountain/ground-truth-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Ground-truth Fountain evaluation view"><div class="crop-row"><img src="./static/images/results/onthego/fountain/ground-truth-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Ground-truth Fountain crop"><img src="./static/images/results/onthego/fountain/ground-truth-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second ground-truth Fountain crop"></div></article>
+                  <article class="result-card"><h4>NeRF-HuGS</h4><img class="result-full" src="./static/images/results/onthego/fountain/nerf-hugs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="NeRF-HuGS rendering of Fountain"><div class="crop-row"><img src="./static/images/results/onthego/fountain/nerf-hugs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="NeRF-HuGS Fountain crop"><img src="./static/images/results/onthego/fountain/nerf-hugs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second NeRF-HuGS Fountain crop"></div></article>
+                  <article class="result-card"><h4>3DGS</h4><img class="result-full" src="./static/images/results/onthego/fountain/3dgs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Native 3DGS rendering of Fountain"><div class="crop-row"><img src="./static/images/results/onthego/fountain/3dgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS Fountain crop"><img src="./static/images/results/onthego/fountain/3dgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS Fountain crop"></div></article>
+                  <article class="result-card"><h4>WildGaussians</h4><img class="result-full" src="./static/images/results/onthego/fountain/wildgaussians-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="WildGaussians rendering of Fountain"><div class="crop-row"><img src="./static/images/results/onthego/fountain/wildgaussians-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="WildGaussians Fountain crop"><img src="./static/images/results/onthego/fountain/wildgaussians-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second WildGaussians Fountain crop"></div></article>
+                  <article class="result-card"><h4>SLS-mlp</h4><img class="result-full" src="./static/images/results/onthego/fountain/sls-mlp-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="SLS-mlp rendering of Fountain"><div class="crop-row"><img src="./static/images/results/onthego/fountain/sls-mlp-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="SLS-mlp Fountain crop"><img src="./static/images/results/onthego/fountain/sls-mlp-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second SLS-mlp Fountain crop"></div></article>
+                  <article class="result-card"><h4>HybridGS</h4><img class="result-full" src="./static/images/results/onthego/fountain/hybridgs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="HybridGS rendering of Fountain"><div class="crop-row"><img src="./static/images/results/onthego/fountain/hybridgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="HybridGS Fountain crop"><img src="./static/images/results/onthego/fountain/hybridgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second HybridGS Fountain crop"></div></article>
+                  <article class="result-card result-card--ours"><h4>HPC (Ours)</h4><img class="result-full" src="./static/images/results/onthego/fountain/hpc-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="3DGS-HPC rendering of Fountain"><div class="crop-row"><img src="./static/images/results/onthego/fountain/hpc-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS-HPC Fountain crop"><img src="./static/images/results/onthego/fountain/hpc-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS-HPC Fountain crop"></div></article>
+                </div>
+              </div>
+            </section>
+
+            <section id="result-patio-high" class="tab-panel" data-panel="result-patio-high" aria-label="Patio-High comparison">
+              <h3 class="title is-4 has-text-centered">On-the-go · Patio-High</h3>
+              <div class="result-scroller" role="region" tabindex="0" aria-label="Scrollable Patio-High method comparison">
+                <div class="result-gallery">
+                  <article class="result-card"><h4>Ground Truth</h4><img class="result-full" src="./static/images/results/onthego/patio-high/ground-truth-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Ground-truth Patio-High evaluation view"><div class="crop-row"><img src="./static/images/results/onthego/patio-high/ground-truth-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Ground-truth Patio-High crop"><img src="./static/images/results/onthego/patio-high/ground-truth-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second ground-truth Patio-High crop"></div></article>
+                  <article class="result-card"><h4>NeRF-HuGS</h4><img class="result-full" src="./static/images/results/onthego/patio-high/nerf-hugs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="NeRF-HuGS rendering of Patio-High"><div class="crop-row"><img src="./static/images/results/onthego/patio-high/nerf-hugs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="NeRF-HuGS Patio-High crop"><img src="./static/images/results/onthego/patio-high/nerf-hugs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second NeRF-HuGS Patio-High crop"></div></article>
+                  <article class="result-card"><h4>3DGS</h4><img class="result-full" src="./static/images/results/onthego/patio-high/3dgs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="Native 3DGS rendering of Patio-High"><div class="crop-row"><img src="./static/images/results/onthego/patio-high/3dgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS Patio-High crop"><img src="./static/images/results/onthego/patio-high/3dgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS Patio-High crop"></div></article>
+                  <article class="result-card"><h4>WildGaussians</h4><img class="result-full" src="./static/images/results/onthego/patio-high/wildgaussians-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="WildGaussians rendering of Patio-High"><div class="crop-row"><img src="./static/images/results/onthego/patio-high/wildgaussians-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="WildGaussians Patio-High crop"><img src="./static/images/results/onthego/patio-high/wildgaussians-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second WildGaussians Patio-High crop"></div></article>
+                  <article class="result-card"><h4>SLS-mlp</h4><img class="result-full" src="./static/images/results/onthego/patio-high/sls-mlp-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="SLS-mlp rendering of Patio-High"><div class="crop-row"><img src="./static/images/results/onthego/patio-high/sls-mlp-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="SLS-mlp Patio-High crop"><img src="./static/images/results/onthego/patio-high/sls-mlp-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second SLS-mlp Patio-High crop"></div></article>
+                  <article class="result-card"><h4>HybridGS</h4><img class="result-full" src="./static/images/results/onthego/patio-high/hybridgs-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="HybridGS rendering of Patio-High"><div class="crop-row"><img src="./static/images/results/onthego/patio-high/hybridgs-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="HybridGS Patio-High crop"><img src="./static/images/results/onthego/patio-high/hybridgs-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second HybridGS Patio-High crop"></div></article>
+                  <article class="result-card result-card--ours"><h4>HPC (Ours)</h4><img class="result-full" src="./static/images/results/onthego/patio-high/hpc-full.jpg" width="504" height="378" loading="lazy" decoding="async" alt="3DGS-HPC rendering of Patio-High"><div class="crop-row"><img src="./static/images/results/onthego/patio-high/hpc-crop-1.jpg" width="120" height="120" loading="lazy" decoding="async" alt="3DGS-HPC Patio-High crop"><img src="./static/images/results/onthego/patio-high/hpc-crop-2.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Second 3DGS-HPC Patio-High crop"></div></article>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section" aria-labelledby="citation-title">
+      <div class="container is-max-desktop">
+        <h2 id="citation-title" class="title is-3 has-text-centered">BibTeX</h2>
+        <pre class="citation"><code>@article{chen20263dgs,
+  title   = {3DGS-HPC: Distractor-free 3D Gaussian Splatting with hybrid patch-wise classification},
+  author  = {Chen, Jiahao and Qin, Yipeng and Zhao, Ganlong and Li, Xin and Wang, Wenping and Li, Guanbin},
+  journal = {arXiv preprint arXiv:2603.07587},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer site-footer">
+    <div class="container is-max-desktop has-text-centered">
+      <p>This website is adapted from <a href="https://cnhaox.github.io/NeRF-HuGS/">NeRF-HuGS</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

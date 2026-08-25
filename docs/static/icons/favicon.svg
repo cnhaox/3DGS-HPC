@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">3DGS-HPC patch mark</title>
+  <rect width="180" height="180" rx="38" fill="#0f172a"/>
+  <g stroke="#0f172a" stroke-width="6">
+    <rect x="25" y="25" width="42" height="42" rx="8" fill="#fb923c"/>
+    <rect x="69" y="25" width="42" height="42" rx="8" fill="#fbbf24"/>
+    <rect x="113" y="25" width="42" height="42" rx="8" fill="#2dd4bf"/>
+    <rect x="25" y="69" width="42" height="42" rx="8" fill="#60a5fa"/>
+    <rect x="69" y="69" width="42" height="42" rx="8" fill="#e2e8f0"/>
+    <rect x="113" y="69" width="42" height="42" rx="8" fill="#38bdf8"/>
+    <rect x="25" y="113" width="42" height="42" rx="8" fill="#34d399"/>
+    <rect x="69" y="113" width="42" height="42" rx="8" fill="#f472b6"/>
+    <rect x="113" y="113" width="42" height="42" rx="8" fill="#fb7185"/>
+  </g>
+  <path d="M77 90h26M90 77v26" fill="none" stroke="#0f172a" stroke-linecap="round" stroke-width="8"/>
+</svg>

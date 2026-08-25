@@ -1,0 +1,21 @@
+Third-party icon notices
+========================
+
+Font Awesome Free 5.15.1
+------------------------
+
+The PDF and GitHub glyphs are derived from Font Awesome Free 5.15.1,
+as used by the NeRF-HuGS project page.
+
+Copyright Fonticons, Inc.
+Icons are licensed under Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+Source: https://fontawesome.com/
+
+Academicons 1.9.6
+-----------------
+
+The arXiv glyph is from Academicons 1.9.6 by James Walsh.
+The Academicons font and glyphs are licensed under the SIL Open Font License 1.1:
+https://scripts.sil.org/OFL
+Source: https://github.com/jpswalsh/academicons

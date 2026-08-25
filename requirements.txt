@@ -1,0 +1,16 @@
+# Install PyTorch, TorchVision, and Ninja first; see README.md.
+
+numpy
+PyYAML
+scipy
+scikit-learn
+tqdm
+torchmetrics
+opencv-python
+matplotlib
+tensorboard
+tyro
+Pillow
+
+gsplat @ git+https://github.com/nerfstudio-project/gsplat.git@4d3a3b69db4de0326f983ccf7b7b255271a17b01
+fused-ssim @ git+https://github.com/rahul-goel/fused-ssim@1272e21a282342e89537159e4bad508b19b34157
